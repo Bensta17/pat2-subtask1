@@ -50,7 +50,10 @@ int main()
     // Convert lowercase letters to uppercase
     for (int i = 0; i < message.length(); i++)
     {
-        message[i] = toupper(message[i]);
+        if (isalpha(message[i]))
+        {
+            cout << message[i] << ": " << morseCode(message[i]) << endl;
+        }
     }
 
     // Display the converted message
@@ -58,16 +61,16 @@ int main()
 
     for (int i = 0; i < message.length(); i++)
     {
-        if (message[i] >= 'A' && message[i] <= 'Z')
+        if (isalpha(message[i]))
         {
             cout << message[i] << ": " << morseCode(message[i]) << endl;
         }
     }
     cout << "\nFull Morse Code Message:\n";
 
-    for (int i = 0; i < message.length(); i++)
+    for(int i = 0; i < message.length(); i++)
     {
-        if (message[i] >= 'A' && message[i] <= 'Z')
+        if (isalpha(message[i]))
         {
             cout << morseCode(message[i]) << "   ";
         }
