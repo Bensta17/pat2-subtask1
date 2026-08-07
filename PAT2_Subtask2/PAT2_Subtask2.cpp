@@ -63,5 +63,16 @@ int main()
             cout << message[i] << ": " << morseCode(message[i]) << endl;
         }
     }
+    cout << "\nFull Morse Code Message:\n";
+
+    for (int i = 0; i < message.length(); i++)
+    {
+        if (message[i] >= 'A' && message[i] <= 'Z')
+        {
+            cout << morseCode(message[i]) << "   ";
+        }
+    }
+
+    cout << endl;
     return 0;
 }
