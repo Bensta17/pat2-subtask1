@@ -1,5 +1,6 @@
 #include <iostream>
 #include <string>
+#include <cctype>
 
 using namespace std;
 
@@ -14,8 +15,14 @@ int main()
     // Read the whole line
     getline(cin, message);
 
-    // Display the message entered by the user
-    cout << "\nYou entered: " << message << endl;
+    // Convert lowercase letters to uppercase
+    for (int i = 0; i < message.length(); i++)
+    {
+        message[i] = toupper(message[i]);
+    }
+
+    // Display the converted message
+    cout << "\nConverted message: " << message << endl;
 
     return 0;
 }
