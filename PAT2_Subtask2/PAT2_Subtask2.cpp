@@ -3,6 +3,8 @@
 #include <cctype>
 
 using namespace std;
+
+// Morse code for letters A-Z
 string morseCode(char letter)
 {
     switch (letter)
@@ -33,9 +35,11 @@ string morseCode(char letter)
     case 'X': return "-..-";
     case 'Y': return "-.--";
     case 'Z': return "--..";
+
     default: return "";
     }
 }
+
 int main()
 {
     // Variable to store the user's message
@@ -44,38 +48,43 @@ int main()
     // Ask the user to enter a message
     cout << "Enter a message in English (A-Z characters only): ";
 
-    // Read the whole line
+    // Read the complete message
     getline(cin, message);
 
-    // Convert lowercase letters to uppercase
+    cout << endl;
+
+    // Display each letter and its Morse code
     for (int i = 0; i < message.length(); i++)
     {
+        // Check if the character is a letter
         if (isalpha(message[i]))
         {
-            cout << message[i] << ": " << morseCode(message[i]) << endl;
+            // Convert lowercase letters to uppercase
+            char letter = toupper(message[i]);
+
+            // Display the letter and its Morse code
+            cout << letter << ": " << morseCode(letter) << endl;
         }
     }
 
-    // Display the converted message
-    cout << "\nOutput Morse Code:\n";
+    // Display the complete Morse code message
+    cout << endl;
+    cout << "Full Morse Code Message: ";
 
     for (int i = 0; i < message.length(); i++)
     {
+        // Only translate letters
         if (isalpha(message[i]))
         {
-            cout << message[i] << ": " << morseCode(message[i]) << endl;
-        }
-    }
-    cout << "\nFull Morse Code Message:\n";
+            // Convert lowercase letters to uppercase
+            char letter = toupper(message[i]);
 
-    for(int i = 0; i < message.length(); i++)
-    {
-        if (isalpha(message[i]))
-        {
-            cout << morseCode(message[i]) << "   ";
+            // Display three spaces between Morse letters
+            cout << morseCode(letter) << "   ";
         }
     }
 
     cout << endl;
+
     return 0;
 }
